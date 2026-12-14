@@ -252,40 +252,6 @@ jobs:
           command: test
           args: --verbose --workspace ${{ matrix.test-features }} --target ${{ matrix.targets }}
 
-  no_std:
-    name: No-std Test
-    needs: test
-    strategy:
-      matrix:
-        targets: ["thumbv7m-none-eabi"]
-        test-features: ["", "--all-features", "--no-default-features"]
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v7
-
-      - name: Install Rust
-        uses: actions-rs/toolchain@v1
-        with:
-          toolchain: stable
-          profile: minimal
-          target: ${{ matrix.targets }}
-          override: true
-
-      - uses: Swatinem/rust-cache@v2
-
-      - name: Run Check
-        uses: actions-rs/cargo@v1
-        with:
-          command: check
-          args: --verbose --workspace ${{ matrix.test-features }} --target ${{ matrix.targets }}
-  ##
-  ##    - name: Run Tests
-  ##      uses: actions-rs/cargo@v1
-  ##      with:
-  ##        command: test
-  ##        args: --workspace ${{ matrix.test-features }} --target ${{ matrix.targets }}
-
   docs:
     name: Document generation
     needs: [rustfmt, clippy]

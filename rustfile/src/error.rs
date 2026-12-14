@@ -84,9 +84,9 @@ impl Display for Error {
                     "An error occurred setting the global tracing subscriber; source:{source}"
                 ),
                 Self::SourceParserError =>
-                    "An error occured parsing a Rustfile, reported by the parser or lexer previously.".to_string(),
+                    "An error occurred parsing a Rustfile, reported by the parser or lexer previously.".to_string(),
                 Self::ValueParserError { type_name, source } => format!(
-                    "An error occured parsing a value of type `{type_name}`; source: {source}"
+                    "An error occurred parsing a value of type `{type_name}`; source: {source}"
                 ),
                 Self::MultipleErrors { sources } => {
                     format!(

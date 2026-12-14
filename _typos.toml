@@ -1,0 +1,3 @@
+[files]
+# Build output is checked in under the member crates; don't spell-check it.
+extend-exclude = ["**/target/"]
